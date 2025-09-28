@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ال كريبر</title>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden; 
+      background-color: black;
+      font-family: 'Courier New', Courier, monospace;
+    }
+
+    #main-content {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      text-align: center;
+    }
+
+    body.show-content #main-content {
+      display: flex;
+    }
+
+    body.show-content {
+      background: url('') 
+        no-repeat center center fixed;
+      background-size: cover;
+      color: #00ff00;
+    }
+
+    .image-container img {
+      width: 750px;
+      height: auto;
+      border: 2px solid #00ff00;
+      border-radius: 15px;
+      box-shadow: 0 0 25px rgba(0, 255, 0, 0.9);
+    }
+
+    .rgb-text {
+      font-weight: bold;
+      color: #00ff00;
+      text-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00, 0 0 40px #00ff00;
+    }
+
+    .text-box {
+      margin-top: 10px;
+      padding: 20px;
+      border: 2px solid #00ff00;
+      border-radius: 10px;
+      width: 80%;
+      max-width: 750px;
+      min-width: 350px;
+      box-shadow: 0 0 20px rgba(0,255,0,0.9);
+      background-color: rgba(0,0,0,0.8);
+      font-size: 1.4em;
+      line-height: 1.6em;
+      text-align: center;
+      word-wrap: break-word;
+      overflow: hidden;
+      display: inline-block;
+    }
+
+    .text {
+      margin-top: 20px;
+      font-size: 3em;
+    }
+
+    .msg-title {
+      margin-top: 20px;
+      font-size: 1.7em;
+      font-weight: bold;
+      color: #00ff00;
+      text-shadow: 0 0 8px #00ff00, 0 0 15px #00ff00, 0 0 30px #00ff00;
+      animation: blink 1.2s infinite alternate;
+    }
+
+    @keyframes blink {
+      from { opacity: 1; }
+      to { opacity: 0.6; }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animated { animation: fadeInUp 2s ease forwards; }
+
+    .alert-box {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      padding: 15px 25px;
+      background-color: rgba(0, 0, 0, 0.8);
+      border: 2px solid #00ff00;
+      border-radius: 8px;
+      color: #00ff00;
+      font-weight: bold;
+      text-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00;
+      box-shadow: 0 0 20px #00ff00, 0 0 40px #00ff00;
+      z-index: 10;
+      animation: alertShake 0.3s infinite;
+    }
+
+    @keyframes alertShake {
+      0%   { transform: translate(0, 0); }
+      10%  { transform: translate(-3px, 2px); }
+      20%  { transform: translate(2px, -2px); }
+      30%  { transform: translate(-2px, 3px); }
+      40%  { transform: translate(3px, -1px); }
+      50%  { transform: translate(-1px, 1px); }
+      60%  { transform: translate(1px, -3px); }
+      70%  { transform: translate(-2px, 2px); }
+      80%  { transform: translate(2px, -1px); }
+      90%  { transform: translate(-1px, 1px); }
+      100% { transform: translate(0, 0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="alert-box">⚠️ تم اختراق السيرفر من قبل ال كريبر ⚠️</div>
+
+  <div id="main-content">
+    <div class="image-container animated">
+      <img src="https://cdn.discordapp.com/attachments/1374050773473955860/1417543414622322718/2025-08-20_094511.png?ex=68daafae&is=68d95e2e&hm=596130c4de4acb8d7b75271e57392e133b518e2efdff35422daa06fb2a0ef15d&" alt="Discord Image">
+    </div>
+
+    <audio autoplay loop>
+      <source src="https://l.top4top.io/m_3558fi1u41.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="msg-title">( رسالة من ال كريبر )</div>
+
+    <div class="text-box animated">
+      <span class="rgb-text" id="typewriter"></span>
+    </div>
+
+    <div class="text rgb-text animated">ال كريبر</div>
+  </div>
+
+  <script>
+    setTimeout(() => {
+      document.body.classList.add('show-content');
+    }, 100);
+
+    const message = `34 يا منيوك يا مشرمط يا فحل 7 يا قواد`;
+
+    const target = document.getElementById('typewriter');
+    let index = 0;
+
+    function type() {
+      if (index < message.length) {
+        target.innerHTML += message.charAt(index) === '\n' ? '<br>' : message.charAt(index);
+        index++;
+        setTimeout(type, 30);
+      }
+    }
+    type();
+  </script>
+</body>
+</html>
